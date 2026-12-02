@@ -1,0 +1,179 @@
+body {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+    background-color: rgb(216, 211, 211);
+    
+}
+
+.kurs {
+    background-image: url(/assets/img/lyspæreBakgrunn.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.moduleCard {
+    color: white;
+    border-radius: 20px;
+    padding: 2ch;
+    background: rgba(15, 25, 50, 0.55);  
+    backdrop-filter: blur(12px);   
+    border: 1px solid rgba(255, 255, 255, 0.808);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    -webkit-backdrop-filter: blur(12px);
+    width: 70%;
+    height: 70vh;
+}
+
+li {
+    line-height: 1.6;
+}
+
+.marginTop {
+    margin-top: 1rem;
+}
+
+.moduleCard h1 {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.584);
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none;     
+}
+
+.scrollContainer {
+    height: 100vh;
+    width: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory; 
+    scroll-behavior: smooth;
+}
+
+#noScroll {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slide {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start;  
+}
+
+.moduleCard a {
+    font-size: 20px;
+    color: white;
+    border: 1px solid white;
+    text-decoration: none;
+    padding: 5px 15px 5px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+}
+
+.moduleCard a:hover {
+    background-color: white;
+    color: black;
+}
+
+
+.dots {
+    position: fixed;
+    left: 24px;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: white;
+    padding: 0;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.dots button.active {
+    background: red;
+    transform: scale(1.6);
+}
+
+
+.moduleCard .mal { 
+    font-size: 1.35rem; 
+}
+
+.moduleCard .punkter {
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.moduleCard .kode {
+    display: inline;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.95em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.317);
+    color: white;
+}
+
+.moduleCard .kommando {
+    display: block;
+    margin: 0;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.317);
+    border: 1px solid rgba(0, 0, 0, 0.539);
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 1rem;
+    color: white;
+    white-space: pre;
+}
+
+.moduleCard .options {
+    width: 100%;
+}
+
+.moduleCard .optionsRad {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 12px;
+    padding: 8px 12px;
+}
+
+.moduleCard .optionsTopp {
+    font-weight: bold;
+}
+
+.feilSvar h3 {
+    font-family: 'Courier New', Courier, monospace;
+    color: rgb(177, 5, 5);
+    margin-bottom: 0;
+}
+
+.feilSvar p {
+    margin: 0;
+}

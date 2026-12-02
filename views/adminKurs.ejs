@@ -1,0 +1,170 @@
+<%- include("partials/head.ejs") %>
+<body class="kurs">
+    <main class="scrollContainer">
+        <section class="slide">
+            <div class="moduleCard" id="1">
+                <h1>Legge til brukere</h1>
+                <p class="mal">Etter denne leksjonen forstår du hva useradd gjør, og kan opprette en ny bruker med passord, hjemmemappe og shell.</p>
+
+                <ul class="punkter">
+                    <li><strong>Hvorfor:</strong> useradd er et grunnleggende verktøy i Linux. Det er en lavnivå funksjon som gir deg full kontroll over opprettelsen av brukere.</li>
+                    <li><strong>Du trenger:</strong> <div class="kode">sudo</div> eller root-tilgang.</li>
+                    <li><strong>Kommando du lærer:</strong> <div class="kode">useradd</div> og flere nyttige options</li>
+                </ul>
+                <a href="#2">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="2">
+                <h1>useradd</h1>
+
+                <p>Å opprette brukere med kun <div class="kode">useradd</div> er en prosess som krever flere manuelle steg. Du må blant annet gjøre følgende:</p>
+
+                <ul class="punkter">
+                    <li>Lage hjemmemappe og kopiere filene fra <div class="kode">/etc/skel/</div></li>
+                    <li>Gi brukeren et passord</li>
+                    <li>Gi brukeren et shell</li>
+                </ul>
+
+                <a href="#3">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="3">
+                <h1>Steg 1 og 2: Bruker og passord</h1>
+
+                <p>Kommando for å opprette bruker:</p>
+                <div class="kommando">sudo useradd "brukernavn"</div>
+
+                <p>Gi brukeren et passord:</p>
+                <div class="kommando">sudo passwd "brukernavn"</div>
+
+                <ul class="punkter">
+                    <li class="marginTop"><strong>Merk:</strong> <div class="kode">passwd</div> må kjøres som sudo, og den er universal. Du kan bruke den når som helst for å nullstille et brukerpassord.</li>
+                </ul>
+
+                <a href="#4">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="4">
+                <h1>Steg 3 og 4: Hjemmemappe og skeleton-filer</h1>
+
+                <p>Kommando for å lage mappe (<div class="kode">mkdir</div> = Make Directory):</p>
+                <div class="kommando">sudo mkdir /home/sander</div>
+
+                <p>Kopier skeleton-filene inn i den nye mappen:</p>
+                <div class="kommando">sudo cp -R /etc/skel/. /home/sander/</div>
+
+                <ul class="punkter">
+                    <li class="marginTop"><strong>Hva er skeleton-filer?</strong> Mappen <div class="kode">/etc/skel/</div> inneholder standardfiler som alle nye brukere skal ha i hjemmemappen sin, for eksempel <div class="kode">.bashrc</div> og <div class="kode">.profile</div>, som styrer hvordan terminalen ser ut og oppfører seg. Når du lager hjemmemappen selv, får ikke brukeren disse automatisk, så du må kopiere dem manuelt.</li>
+                    <li><strong>Merk:</strong> Navnet på hjemmemappen og brukernavnet må samsvare, ellers kan programmer og tjenester slutte å fungere.</li>
+                    <li><div class="kode">cp</div> = copy, og <div class="kode">-R</div> (recursively) tar med alt innholdet i kilden.</li>
+                </ul>
+
+                <a href="#5">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="5">
+                <h1>Steg 5 og 6: Eier og shell</h1>
+
+                <p>Gjør brukeren til eier av hjemmemappen:</p>
+                <div class="kommando">sudo chown -R sander /home/sander/</div>
+
+                <p>Gi brukeren et shell:</p>
+                <div class="kommando">sudo usermod -s /bin/bash sander</div>
+
+                <ul class="punkter">
+                    <li class="marginTop"><div class="kode">chown</div> = CHange OWNer, og <div class="kode">-R</div> bytter eier på alle mapper og undermapper også.</li>
+                    <li><div class="kode">usermod</div> = user modification, og <div class="kode">-s</div> angir at det er shellet du vil sette eller endre.</li>
+                </ul>
+
+                <a href="#6">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="6">
+                <h1>Oppsummering og når du bruker dette</h1>
+
+                <ul class="punkter">
+                    <li>Opprette bruker</li>
+                    <li>Lage passord</li>
+                    <li>Lage mappe til brukeren</li>
+                    <li>Kopiere skeleton-filene</li>
+                    <li>Gjøre brukeren til eier av hjemmemappen</li>
+                    <li>Sette shell for brukeren</li>
+                </ul>
+
+                <p><strong>Ikke gjør dette!</strong> Normalt lager vi brukere på en enklere måte, men noen ganger må man ha full kontroll. Brukere er ikke alltid mennesker. Noen "brukere" er programmer, og de trenger ikke passord, hjemmemappe eller shell.</p>
+
+                <a href="#7">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="7">
+                <h1>Enklere med options</h1>
+
+                <p>Med options kan vi forenkle prosessen:</p>
+
+                <div class="options">
+                    <div class="optionsRad optionsTopp">
+                        <div>Option</div>
+                        <div>Hva den gjør</div>
+                        <div>Eksempel</div>
+                    </div>
+
+                    <div class="optionsRad">
+                        <div><div class="kode">-m</div></div>
+                        <div>Oppretter hjemmemappe også</div>
+                        <div><div class="kode">useradd -m sander</div></div>
+                    </div>
+
+                    <div class="optionsRad">
+                        <div><div class="kode">-s</div></div>
+                        <div>Gir brukeren et shell, tar ett argument</div>
+                        <div><div class="kode">useradd -s /bin/bash sander</div></div>
+                    </div>
+                </div>
+
+                <p>Brukernavn, hjemmemappe og shell i én kommando:</p>
+                <div class="kommando">sudo useradd -ms /bin/bash sander</div>
+
+                <ul class="punkter">
+                    <li class="marginTop"><div class="kode">-m</div> lager hjemmemappen, og <div class="kode">-s</div> setter shellet.</li>
+                    <li><div class="kode">/bin/bash</div> er argumentet til <div class="kode">-s</div>, altså stien til shellet.</li>
+                </ul>
+
+                <a href="#8">Neste</a>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="moduleCard" id="8">
+                <h1>Passord og konklusjon</h1>
+
+                <p>Gi brukeren passord:</p>
+                <div class="kommando">sudo passwd "brukernavn"</div>
+                <p>Også skriver du inn det nye passordet</p>
+                <p>Opprettelse med options er bare to steg: opprette bruker og lage passord.</p>
+
+                <ul class="punkter">
+                    <li><div class="kode">useradd</div> gir deg full kontroll på opprettelsen av en bruker.</li>
+                    <li>Ved å bruke options kan du forenkle prosessen voldsomt.</li>
+                    <li>Noen ganger trenger du full kontroll på opprettelsen av nye brukere.</li>
+                </ul>
+
+                <a href="/adminQuiz">Ferdig</a>
+            </div>
+        </section>
+
+    </main>
+    <nav class="dots" aria-label="Slide-navigasjon"></nav>
+</body>
+</html>
