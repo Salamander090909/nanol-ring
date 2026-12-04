@@ -10,10 +10,8 @@ body {
 }
 
 .kurs {
-    background-image: url(/assets/img/lyspæreBakgrunn.png);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
+    background: #ffffff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(201, 201, 201, 1) 100%);
 }
 
 .hidden {
@@ -104,8 +102,8 @@ li {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    border: 1px solid white;
-    background: white;
+    border: 1px solid rgb(0, 0, 0);
+    background: rgb(255, 255, 255);
     padding: 0;
     cursor: pointer;
     transition: transform .2s, background .2s;
