@@ -177,3 +177,20 @@ li {
 .feilSvar p {
     margin: 0;
 }
+
+@media screen and (max-width: 700px) {
+    .moduleCard {
+        width: 90%;
+        min-height: fit-content;
+        padding-bottom: 50px;
+    }
+
+    .kode {
+        margin-bottom: 10px;
+        line-height: 2;
+    }
+
+    .dots {
+        left: 5px;
+    }
+}
