@@ -204,6 +204,14 @@ button:hover {
 }
 
 @media screen and (max-width: 700px) {
+    input {
+        width: 60%;
+    }
+
+    button {
+        width: 30%;
+    }
+
     .moduleCard {
         width: 90%;
         min-height: fit-content;
