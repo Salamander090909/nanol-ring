@@ -20,6 +20,10 @@ app.get("/adminQuiz", (req, res) => {
     res.render("adminQuiz")
 });
 
+app.get("/medalje", (req, res) => {
+    res.render("medalje")
+})
+
 const fasit = {
     1: "sudo useradd Ola",
     2: "-m",

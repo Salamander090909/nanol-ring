@@ -1,12 +1,9 @@
 body {
-    display: flex;
     height: 100vh;
     justify-content: center;
-    align-items: center;
     margin: 0;
     overflow: hidden;
     background-color: rgb(216, 211, 211);
-    
 }
 
 .kurs {
@@ -202,6 +199,71 @@ button {
 
 button:hover {
     transform: translateY(-2px);
+}
+
+.heroSection {
+    justify-self: center;
+    padding: 2rem;
+    border: 1px solid white;
+    border-radius: 20px;
+    width: 80%;
+    background-color: white;
+    margin-top: 6rem;
+}
+
+.kursBox {
+    border: 1px solid white;
+    width: 30ch;
+    height: 15ch;
+    padding: 2ch;
+    transition: 0.1s;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 1px 1px 3px black;
+}
+
+.kursBox h2 {
+    padding-top: 0;
+    margin: 0;
+}
+
+.kursBox a {
+    text-decoration: none;
+    color: black;
+}
+
+.kursBox p {
+    overflow-wrap: break-word;
+}
+
+.kursBox:hover {
+    transform: translateY(-3px);
+    border-color: red;
+}
+
+/* Fullført-side */
+.done {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+    text-align: center;
+}
+
+.medal {
+    width: 120px;
+    margin-bottom: 1.5rem;
+    animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.done h1 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.done-text {
+    color: var(--muted);
+    margin-bottom: 2rem;
 }
 
 @media screen and (max-width: 700px) {
