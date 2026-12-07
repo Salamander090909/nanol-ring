@@ -29,6 +29,7 @@ body {
     -webkit-backdrop-filter: blur(12px);
     width: 70%;
     height: 70vh;
+    min-height: fit-content;
 }
 
 li {
