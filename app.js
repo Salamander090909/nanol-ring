@@ -20,9 +20,34 @@ app.get("/adminQuiz", (req, res) => {
     res.render("adminQuiz")
 });
 
+const PDFDocument = require("pdfkit");
+
 app.get("/medalje", (req, res) => {
     res.render("medalje")
 })
+
+app.get("/kursbevis", (req, res) => {
+    const navn = (req.query.navn || "Deltaker").trim().slice(0, 50);
+    const dato = new Date().toLocaleDateString("nb-NO");
+
+    const doc = new PDFDocument({ size: "A4", layout: "landscape", margin: 50 });
+
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", 'attachment; filename="kursbevis-admin-kurs.pdf"');
+    doc.pipe(res);
+
+    doc.fontSize(36).text("Kursbevis", { align: "center" });
+    doc.moveDown();
+    doc.fontSize(18).text("Dette bekrefter at", { align: "center" });
+    doc.moveDown(0.5);
+    doc.fontSize(28).text(navn, { align: "center" });
+    doc.moveDown(0.5);
+    doc.fontSize(18).text("har fullført Linux Admin-kurset", { align: "center" });
+    doc.moveDown();
+    doc.fontSize(14).text(dato, { align: "center" });
+
+    doc.end();
+});
 
 const fasit = {
     1: "sudo useradd Ola",

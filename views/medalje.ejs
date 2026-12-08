@@ -2,9 +2,13 @@
 <body>
     <main class="done">
         <h1>Gratulerer!</h1>
-        <p class="done-text">
-            Du har fullført Admin kurset
-        </p>
+        <p class="done-text">Du har fullført Admin kurset</p>
+
+        <form action="/kursbevis" method="GET" class="bevis-form">
+            <label for="navn">Skriv inn navnet ditt for å få kursbevis</label>
+            <input type="text" id="navn" name="navn" placeholder="Fullt navn" maxlength="50" required>
+            <button type="submit" class="btn">Last ned kursbevis</button>
+        </form>
 
         <a href="/" class="btn">Tilbake til kursene</a>
     </main>
