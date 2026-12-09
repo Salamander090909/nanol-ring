@@ -1,0 +1,123 @@
+<%- include("partials/head.ejs") %>
+<body class="fordypning">
+<div class="side">
+
+    <div class="tilbake"><a href="/adminKurs">Tilbake til kurset</a></div>
+    <div class="hovedtittel">Fordypning: hvorfor og når bruker vi dette?</div>
+    <div class="ingress">Her forklarer vi hvorfor hver kommando i kurset finnes, og når du faktisk bruker den.</div>
+
+    <div class="tema" id="bruker">
+        <div class="tittel">Hvorfor har vi brukere?</div>
+        <div class="tekst">Linux er laget for at flere kan bruke samme maskin, og for at programmer ikke skal ha full makt over alt. Hver bruker har sine egne filer og sine egne rettigheter. Da kan ikke én bruker ødelegge for en annen, og et program kan ikke rote i ting det ikke skal.</div>
+        <div class="delTittel">Når oppretter du en ny bruker?</div>
+        <div class="tekst">Når en ny person skal bruke maskinen, eller når et program trenger sin egen konto.</div>
+    </div>
+
+    <div class="tema" id="useradd">
+        <div class="tittel">useradd</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">useradd oppretter en bruker. Det er et enkelt verktøy som gjør akkurat det du ber om, og ingenting mer. Det gir deg full kontroll, men det betyr også at du selv må huske alt det andre brukeren trenger.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Når du vil ha full kontroll over hvordan brukeren lages, i scripts som lager mange brukere, og på maskiner der det ikke finnes noe enklere verktøy.</div>
+        <div class="viktig">Husk at en bruker som er laget med bare useradd ikke kan logge inn ennå. Den har ikke passord, og vanligvis heller ingen hjemmemappe.</div>
+    </div>
+
+    <div class="tema" id="adduser">
+        <div class="tittel">adduser</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">adduser er en enklere variant på Debian og Ubuntu. Den spør deg om passord underveis og ordner hjemmemappen for deg.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Når du bare skal lage en vanlig bruker for hånd og ikke trenger å kontrollere detaljene. I scripts og på andre distroer bruker du useradd.</div>
+    </div>
+
+    <div class="tema" id="passwd">
+        <div class="tittel">passwd</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">En ny bruker har ikke noe passord, og kan derfor ikke logge inn. passwd setter passordet.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Rett etter at du har laget en bruker, når noen har glemt passordet sitt, og når et passord må byttes av sikkerhetsgrunner. Du kan også låse en konto med passwd -l, for eksempel når noen slutter. Da blir ikke filene slettet, men ingen kan logge inn med passord.</div>
+        <div class="viktig">Husk å skrive brukernavnet. Hvis du kjører sudo passwd uten navn, bytter du passordet til root.</div>
+    </div>
+
+    <div class="tema" id="hjemmemappe">
+        <div class="tittel">Hjemmemappe (mkdir)</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Hver bruker trenger et sted å lagre egne filer og egne innstillinger. Det stedet er hjemmemappen, vanligvis /home/brukernavn.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Du lager den selv med mkdir bare når du lager brukeren steg for steg. Ellers lager useradd mappen for deg hvis du bruker -m.</div>
+    </div>
+
+    <div class="tema" id="skel">
+        <div class="tittel">Skeleton-filer (/etc/skel)</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Skeleton-filene er et ferdig oppsett som alle nye brukere skal starte med. De gjør at terminalen ser riktig ut og oppfører seg som den skal. Uten dem blir terminalen helt naken, uten farger og innstillinger.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Du må kopiere dem selv hver gang du lager hjemmemappen med mkdir. Bruker du -m, skjer det automatisk. Vil du at alle nye brukere skal få en bestemt fil, kan du legge den i /etc/skel.</div>
+    </div>
+
+    <div class="tema" id="eierskap">
+        <div class="tittel">Eierskap (chown)</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Alt du lager med sudo eies av root. Hvis brukeren ikke eier sin egen hjemmemappe, kan den ikke lagre noe der. chown gjør brukeren til eier.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Etter at du har laget hjemmemappen selv, og alltid når filer har fått feil eier, for eksempel fordi du kopierte dem som root.</div>
+        <div class="viktig">Dobbeltsjekk stien før du bruker -R. Den endrer eier på alt innenfor mappen, og feil sti kan gi feil eier til mange filer.</div>
+    </div>
+
+    <div class="tema" id="shell">
+        <div class="tittel">Shell og usermod</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Shellet er programmet brukeren møter når den logger inn, og som forstår kommandoene den skriver. usermod endrer en bruker som allerede finnes.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Du bruker usermod når du må rette opp noe i etterkant: bytte shell, legge brukeren i en gruppe, endre navn eller låse kontoen. Bruker du useradd, setter du shellet med -s med en gang.</div>
+        <div class="viktig">Når du legger en bruker i en gruppe, må du bruke -aG, ikke bare -G. Uten a erstatter du alle gruppene brukeren allerede er med i.</div>
+    </div>
+
+    <div class="tema" id="options">
+        <div class="tittel">Options: -m og -s</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Options er snarveier. I stedet for seks steg for hånd gjør du alt i én kommando, og da er det mindre sjanse for å glemme noe. -m lager hjemmemappen og kopierer skeleton-filene. -s setter shellet.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Nesten alltid når du lager en vanlig bruker. Du kan slå dem sammen til -ms. Husk at -s må stå sist, fordi den er den som trenger et argument (stien til shellet).</div>
+    </div>
+
+    <div class="tema" id="systembrukere">
+        <div class="tittel">Systembrukere</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Brukere er ikke alltid mennesker. Webservere og databaser kjører som egne brukere. Hvis et program blir hacket, kan angriperen bare gjøre det den brukeren har lov til, og ikke alt root kan.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Når du setter opp en tjeneste. Da bruker du useradd med -r. Slike brukere trenger ikke passord, hjemmemappe eller shell å logge inn med, og det er bra, for ingen skal logge inn som dem.</div>
+    </div>
+
+    <div class="tema" id="slette">
+        <div class="tittel">Slette en bruker (userdel)</div>
+        <div class="delTittel">Hvorfor</div>
+        <div class="tekst">Brukere som ikke trengs lenger er en sikkerhetsrisiko. Konto som ligger igjen etter at noen har sluttet, kan misbrukes.</div>
+        <div class="delTittel">Når</div>
+        <div class="tekst">Når noen slutter eller prosjektet er over. userdel fjerner brukeren, og userdel -r fjerner også hjemmemappen.</div>
+        <div class="viktig">Det finnes ingen angrefunksjon. Når hjemmemappen er slettet, er filene borte. Ta en kopi hvis det er noe du kan få bruk for.</div>
+    </div>
+
+    <div class="tema" id="oppsummert">
+        <div class="tittel">Raskt oppsummert: hva gjør jeg når?</div>
+        <div class="delTittel">Ny person skal ha konto</div>
+        <div class="tekst">Bruk useradd -ms /bin/bash med brukernavnet, og så passwd.</div>
+        <div class="delTittel">Noen har glemt passordet</div>
+        <div class="tekst">Bruk passwd med brukernavnet.</div>
+        <div class="delTittel">Noen slutter, men filene skal bli liggende</div>
+        <div class="tekst">Lås kontoen med passwd -l.</div>
+        <div class="delTittel">Brukeren trenger et annet shell eller en ny gruppe</div>
+        <div class="tekst">Bruk usermod.</div>
+        <div class="delTittel">Et program trenger sin egen konto</div>
+        <div class="tekst">Bruk useradd med -r.</div>
+        <div class="delTittel">Du vil lage alt for hånd for å ha full kontroll</div>
+        <div class="tekst">Bruk useradd, mkdir, kopier /etc/skel, chown og usermod, slik som i kurset.</div>
+        <div class="delTittel">Kontoen skal fjernes</div>
+        <div class="tekst">Bruk userdel.</div>
+    </div>
+
+    <div class="tilbake"><a href="/adminKurs">Tilbake til kurset</a></div>
+
+</div>
+</body>
+</html>

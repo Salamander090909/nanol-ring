@@ -241,12 +241,13 @@ button:hover {
     border-color: red;
 }
 
-/* Fullført-side */
 .done {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 6rem 1.5rem;
+    max-width: 23rem;
+    align-self: center;
     text-align: center;
+    border: 1px solid black;
+    padding: 2rem 1rem 2rem 1rem;
+    margin: 10rem auto;
 }
 
 
@@ -260,6 +261,78 @@ button:hover {
     color: var(--muted);
     margin-bottom: 2rem;
 }
+
+.bevis-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bevis-form input {
+    width: 70%;
+}
+
+.fordypning {
+    margin: 0;
+    background: #ffffff;
+    color: #1c2233;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    overflow: visible;
+}
+
+.side {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+}
+.tilbake a {
+    color: #566074;
+    text-decoration: none;
+}
+.tilbake a:hover {
+    text-decoration: underline;
+}
+.hovedtittel {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 1rem 0 0.5rem;
+    color: rgb(15, 25, 50);
+}
+
+.ingress {
+    color: #566074;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+}
+.tema {
+    padding: 1rem;
+    border: 1px solid black;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+}
+.tittel {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+    color: black;
+}
+.delTittel {
+    font-weight: bold;
+    margin-top: 0.8rem;
+}
+.tekst {
+    margin-bottom: 0.3rem;
+}
+.viktig {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    background: rgba(0, 0, 0, 0.139);
+}
+
 
 @media screen and (max-width: 700px) {
     input {

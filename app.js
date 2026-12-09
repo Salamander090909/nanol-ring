@@ -20,6 +20,10 @@ app.get("/adminQuiz", (req, res) => {
     res.render("adminQuiz")
 });
 
+app.get("/fordypning", (req, res) => {
+    res.render("fordypning")
+})
+
 const PDFDocument = require("pdfkit");
 
 app.get("/medalje", (req, res) => {
