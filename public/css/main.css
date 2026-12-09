@@ -191,7 +191,7 @@ input:hover {
 }
 
 button {
-    border: 1px solid white;
+    border: 1px solid black;
     padding: 0.5rem;
     border-radius: 10px;
     transition: 0.1s;
@@ -246,6 +246,8 @@ button:hover {
     align-self: center;
     text-align: center;
     border: 1px solid black;
+    border-radius: 15px;
+    background-color: white;
     padding: 2rem 1rem 2rem 1rem;
     margin: 10rem auto;
 }
@@ -269,8 +271,20 @@ button:hover {
     gap: 0.5rem;
 }
 
+.btns {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.done a {
+    color: black;
+    text-decoration: none;
+}
+
 .bevis-form input {
     width: 70%;
+    border: 1px solid black;
 }
 
 .fordypning {

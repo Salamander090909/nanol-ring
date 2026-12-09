@@ -7,10 +7,12 @@
         <form action="/kursbevis" method="GET" class="bevis-form">
             <label for="navn">Skriv inn navnet ditt for å få kursbevis</label>
             <input type="text" id="navn" name="navn" placeholder="Fullt navn" maxlength="50" required>
-            <button type="submit" class="btn">Last ned kursbevis</button>
+            <div class="btns">
+                <button type="submit" class="btn">Last ned kursbevis</button>
+                <button><a href="/" class="btn">Tilbake til kursene</a></button>
+            </div>
         </form>
 
-        <a href="/" class="btn">Tilbake til kursene</a>
     </main>
 </body>
 </html>
